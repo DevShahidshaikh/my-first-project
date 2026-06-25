@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Homes</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7f2;
+    color:#333;
+}
+
+/* Navbar */
+.navbar{
+    width:90%;
+    margin:20px auto;
+    background:#fff;
+    padding:15px 30px;
+    border-radius:50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#3f7d20;
+}
+
+.nav-links{
+    display:flex;
+    gap:12px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#3f7d20;
+    font-weight:600;
+    padding:9px 20px;
+    border-radius:30px;
+    border:2px solid #3f7d20;
+    transition:all .2s;
+}
+
+.nav-links a:hover{
+    background:#3f7d20;
+    color:white;
+}
+
+.btn{
+    background:#2e7d32;
+    color:#fff;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+/* Hero */
+.hero{
+    width:90%;
+    margin:auto;
+    height:600px;
+    border-radius:30px;
+    background:url("https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1600&q=80") center/cover;
+    position:relative;
+    overflow:hidden;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.35);
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    left:60px;
+    transform:translateY(-50%);
+    color:#fff;
+    max-width:500px;
+}
+
+.hero-content h1{
+    font-size:60px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.hero-btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:#4caf50;
+    color:#fff;
+    font-size:16px;
+}
+
+/* Search */
+.search-box{
+    width:80%;
+    margin:-40px auto 50px;
+    background:#cfe3b0;
+    padding:20px;
+    border-radius:60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    position:relative;
+    z-index:5;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    padding:15px;
+    border-radius:30px;
+    outline:none;
+}
+
+/* About */
+.about{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+    padding:60px 0;
+}
+
+.about img{
+    width:100%;
+    border-radius:20px;
+}
+
+.about h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.about p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* Cards */
+.properties{
+    background:#eaf3dc;
+    padding:70px 5%;
+}
+
+.properties h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.card button{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:25px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
+
+    .card-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .search-box{
+        flex-direction:column;
+        border-radius:25px;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+        height:500px;
+    }
+
+    .hero-content{
+        left:25px;
+        right:25px;
+    }
+
+    .hero-content h1{
+        font-size:32px;
+    }
+
+    .card-grid{
+        grid-template-columns:1fr;
+    }
+
+    .logo{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🌿 Eco Friendly Build</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="build.html">Build</a>
+        <a href="Real Estate.html">Real Estate</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <button class="btn" style="display:none;"></button>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Find Eco-Friendly Homes Easily</h1>
+        <p>
+            Featured eco-friendly homes designed for modern living
+            and sustainable lifestyles.
+        </p>
+
+        <button class="hero-btn" style="display:none;"></button>
+    </div>
+</section>
+
+<!-- Search -->
+<div class="search-box">
+    <input type="text" placeholder="Search location">
+    <input type="text" placeholder="Property Type">
+    <button class="btn">Search</button>
+</div>
+
+<!-- About -->
+<section class="about">
+    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80" alt="house">
+
+    <div>
+        <h2>Welcome to Treeopps</h2>
+        <p>
+            Discover sustainable and eco-friendly homes that combine
+            modern comfort with nature. Find your perfect green living
+            space today.
+        </p>
+
+        <button class="btn">Explore</button>
+    </div>
+</section>
+
+<!-- Properties -->
+<section class="properties">
+    <h2>Eco-Friendly Homes</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Green Villa</h3>
+                <p>Modern sustainable living surrounded by nature.</p>
+                <button>View Home</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Luxury Eco House</h3>
+                <p>Premium design with energy-efficient solutions.</p>
+                <button>View Home</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80">
+            <div class="card-content">
+                <h3>Nature Retreat</h3>
+                <p>Beautiful eco-home built for peaceful living.</p>
+                <button>View Home</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
+```
